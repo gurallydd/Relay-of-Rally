@@ -24,6 +24,11 @@
 	　　　　　　　　　　By Relay of Rally HP（HTML方式） 初代管理者　３代目　Sho-ta
 
      ※このファイルはBGM機能を完全に削除したバージョンです。
+
+     【assetsフォルダについて】
+     assets/rally-costumes.pdf        … 歴代大会衣装のPDF（「歴代大会衣装」セクションに埋め込み）
+     assets/rally-enjin.mp4           … Rally円陣爆誕！の動画（年表のリンクから再生）
+     assets/rally-enjin-poster.jpg    … 動画の表紙画像
      ================================================================= */
   :root{
     --navy:#1b2340;   /* メインの暗い文字色（ネイビー） */
@@ -425,6 +430,87 @@
   .tl-item.reveal:nth-child(2){transition-delay:0.1s;}
   .tl-item.reveal:nth-child(3){transition-delay:0.2s;}
   .tl-item.reveal:nth-child(4){transition-delay:0.3s;}
+
+  /* ---------- 動画リンク＆ポップアップ（年表の「Rally円陣爆誕！」） ---------- */
+  .video-link{
+    color:var(--coral);
+    font-weight:700;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    cursor:pointer;
+  }
+  .video-link::before{
+    content:"▶ ";
+    font-size:0.8em;
+  }
+  .video-link:hover{color:var(--gold);}
+  .video-modal{
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    background:rgba(27,23,40,0.88);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:3.5rem 1rem 1.5rem;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .video-modal.is-open{
+    opacity:1;
+    visibility:visible;
+  }
+  .video-modal-inner{
+    position:relative;
+    width:min(92vw,520px);
+  }
+  .video-modal video{
+    display:block;
+    width:100%;
+    max-height:80vh;
+    background:#000;
+  }
+  .video-modal-close{
+    position:absolute;
+    top:-46px;
+    right:0;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.6);
+    background:transparent;
+    color:#fff;
+    font-size:1.1rem;
+    cursor:pointer;
+  }
+
+  /* ---------- 歴代大会衣装（PDF埋め込み） ---------- */
+  .pdf-frame{
+    width:100%;
+    height:min(75vh,640px);
+    margin-top:2rem;
+    border:1px solid rgba(212,149,32,0.35);
+    background:#f7f5fa;
+  }
+  .pdf-frame iframe{
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+  }
+  .pdf-actions{
+    margin-top:1.6rem;
+    text-align:center;
+  }
+  .pdf-note{
+    margin-top:1rem;
+    text-align:center;
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:0.82rem;
+    line-height:1.8;
+    color:var(--slate);
+  }
 
   /* ---------- MESSAGE ---------- */
   .message{
@@ -870,9 +956,10 @@
       <a href="#about" data-section="about"><span class="toc-num">2</span><span class="toc-text"><span class="toc-ja">Relay of Rallyとは</span><span class="toc-en">About</span></span></a>
       <a href="#rally" data-section="rally"><span class="toc-num">3</span><span class="toc-text"><span class="toc-ja">Rallyについて</span><span class="toc-en">Circle</span></span></a>
       <a href="#history" data-section="history"><span class="toc-num">4</span><span class="toc-text"><span class="toc-ja">Rallyヒストリー</span><span class="toc-en">History</span></span></a>
-      <a href="#message" data-section="message"><span class="toc-num">5</span><span class="toc-text"><span class="toc-ja">メッセージ</span><span class="toc-en">Message</span></span></a>
-      <a href="#info" data-section="info"><span class="toc-num">6</span><span class="toc-text"><span class="toc-ja">公演情報</span><span class="toc-en">Info</span></span></a>
-      <a href="#sns" data-section="sns"><span class="toc-num">7</span><span class="toc-text"><span class="toc-ja">公式SNS</span><span class="toc-en">SNS</span></span></a>
+      <a href="#costumes" data-section="costumes"><span class="toc-num">5</span><span class="toc-text"><span class="toc-ja">歴代大会衣装</span><span class="toc-en">Costumes</span></span></a>
+      <a href="#message" data-section="message"><span class="toc-num">6</span><span class="toc-text"><span class="toc-ja">メッセージ</span><span class="toc-en">Message</span></span></a>
+      <a href="#info" data-section="info"><span class="toc-num">7</span><span class="toc-text"><span class="toc-ja">公演情報</span><span class="toc-en">Info</span></span></a>
+      <a href="#sns" data-section="sns"><span class="toc-num">8</span><span class="toc-text"><span class="toc-ja">公式SNS</span><span class="toc-en">SNS</span></span></a>
     </nav>
     <div class="toc-menu-footer">Relay of Rally 2026</div>
   </div>
@@ -1017,7 +1104,7 @@
           <li><span class="tl-month">4月</span><span class="tl-desc">2代目入サー</span></li>
           <li><span class="tl-month">5月</span><span class="tl-desc">Pathos Drive（パトスドライブ）初出場</span></li>
           <li><span class="tl-month">6月</span><span class="tl-desc">2代目 初の大会（DDFF 3抜けバトル）</span></li>
-          <li><span class="tl-month">8月</span><span class="tl-desc">Rally円陣爆誕！</span></li>
+          <li><span class="tl-month">8月</span><span class="tl-desc"><a href="assets/rally-enjin.mp4" class="video-link" id="enjinLink">Rally円陣爆誕！</a></span></li>
           <li><span class="tl-month">9月</span><span class="tl-desc">Double Dutch Delight East 2023（ダブルダッチデライトイースト）初出場</span></li>
           <li><span class="tl-month">11月</span><span class="tl-desc">The Lead（ザ・リード）初出場 / Rally初の荒牧祭</span></li>
         </ul>
@@ -1064,6 +1151,33 @@
         </ul>
       </li>
     </ol>
+  </div>
+</section>
+
+<div class="divider" data-observe>
+  <svg viewBox="0 0 300 60" aria-hidden="true">
+    <path class="divider-path" d="M10,30 C 90,-10 130,70 150,30 C 170,-10 210,70 290,30"/>
+  </svg>
+</div>
+
+<!-- ===== 歴代大会衣装（PDF埋め込み） ===== -->
+<section class="section about" id="costumes">
+  <div class="section-inner reveal" data-observe>
+    <div class="eyebrow">Costumes</div>
+    <h2 class="about-heading">歴代大会衣装</h2>
+    <div class="about-subheading">【Rally 2022年〜2026年】</div>
+    <p>
+      歴代のサークルメンバーの衣装を、大会ごとに振り返る特集です。今回のRelay of Rallyに出演しているメンバーの過去の衣装もぜひご覧ください！
+    </p>
+
+    <div class="pdf-frame">
+      <iframe src="assets/rally-costumes.pdf#view=FitH" title="歴代Rally大会衣装" loading="lazy"></iframe>
+    </div>
+
+    <div class="pdf-actions">
+      <a class="btn" href="assets/rally-costumes.pdf" target="_blank" rel="noopener noreferrer">PDFを大きく開く</a>
+    </div>
+    <p class="pdf-note">※スマートフォンでは1ページ目しか表示されない場合があります。その際は上のボタンからご覧ください。</p>
   </div>
 </section>
 
@@ -1186,6 +1300,14 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
   </div>
 </footer>
 
+<!-- ===== 円陣動画のポップアップ ===== -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Rally円陣爆誕！の動画">
+  <div class="video-modal-inner">
+    <button class="video-modal-close" id="videoClose" aria-label="動画を閉じる">✕</button>
+    <video id="enjinVideo" controls playsinline preload="none" poster="assets/rally-enjin-poster.jpg"></video>
+  </div>
+</div>
+
 <script>
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -1269,6 +1391,39 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
     // 公開日前は is-published が付かないので「来たる日までお待ちください。」のまま
   })();
 
+  /* ---------- 円陣動画のポップアップ再生 ----------
+     年表の「Rally円陣爆誕！」リンクを押すと、画面上で動画が再生されます。
+     動画ファイルを差し替えるときは、年表のリンク（id="enjinLink"）の href を書き換えてください。
+  ---------- */
+  (function initVideoModal(){
+    const link  = document.getElementById('enjinLink');
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('enjinVideo');
+    const close = document.getElementById('videoClose');
+    if (!link || !modal || !video) return;
+
+    function openVideo(e){
+      e.preventDefault();
+      video.src = link.getAttribute('href'); // 開いた時だけ読み込む（通信量の節約）
+      modal.classList.add('is-open');
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+    function closeVideo(){
+      modal.classList.remove('is-open');
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+
+    link.addEventListener('click', openVideo);
+    close.addEventListener('click', closeVideo);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeVideo();
+    });
+  })();
+
   /* ---------- 目次（ナビゲーション）の開閉 ---------- */
   (function initToc(){
     const toggle = document.getElementById('tocToggle');
@@ -1314,7 +1469,7 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
     });
 
     // ---- 現在読んでいるセクションをメニュー上でハイライト ----
-    const sectionIds = ['top','about','rally','history','message','info','sns'];
+    const sectionIds = ['top','about','rally','history','costumes','message','info','sns'];
     const sectionEls = sectionIds
       .map(id => document.getElementById(id))
       .filter(Boolean);
