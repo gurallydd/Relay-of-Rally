@@ -25,10 +25,10 @@
 
      ※このファイルはBGM機能を完全に削除したバージョンです。
 
-     【assetsフォルダについて】
-     assets/rally-costumes.pdf        … 歴代大会衣装のPDF（「歴代大会衣装」セクションに埋め込み）
-     assets/rally-enjin.mp4           … Rally円陣爆誕！の動画（年表のリンクから再生）
-     assets/rally-enjin-poster.jpg    … 動画の表紙画像
+     【動画・PDFファイルについて（index.htmlと同じ場所に置く）】
+     rally-costumes.pdf        … 歴代大会衣装のPDF（「歴代大会衣装」セクションに埋め込み）
+     rally-enjin.mp4           … Rally円陣爆誕！の動画（年表のリンクから再生）
+     rally-enjin-poster.jpg    … 動画の表紙画像
      ================================================================= */
   :root{
     --navy:#1b2340;   /* メインの暗い文字色（ネイビー） */
@@ -1104,7 +1104,7 @@
           <li><span class="tl-month">4月</span><span class="tl-desc">2代目入サー</span></li>
           <li><span class="tl-month">5月</span><span class="tl-desc">Pathos Drive（パトスドライブ）初出場</span></li>
           <li><span class="tl-month">6月</span><span class="tl-desc">2代目 初の大会（DDFF 3抜けバトル）</span></li>
-          <li><span class="tl-month">8月</span><span class="tl-desc"><a href="rally-enjin.MP4" class="video-link" id="enjinLink">Rally円陣爆誕！</a></span></li>
+          <li><span class="tl-month">8月</span><span class="tl-desc"><a href="rally-enjin.mp4" class="video-link" id="enjinLink">Rally円陣爆誕！</a></span></li>
           <li><span class="tl-month">9月</span><span class="tl-desc">Double Dutch Delight East 2023（ダブルダッチデライトイースト）初出場</span></li>
           <li><span class="tl-month">11月</span><span class="tl-desc">The Lead（ザ・リード）初出場 / Rally初の荒牧祭</span></li>
         </ul>
@@ -1323,36 +1323,34 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
   /* ---------- カウントダウン（ロゴ上） ----------
      公演日より前  ：「引退公演まであとN日」
      公演当日      ：「本日開催」
-     公演翌日以降  ：来年の日程が決まるまで非表示のまま
+     公演翌日以降  ：「ご来場ありがとうございました」
      ※引退公演の日程が決まったら、下の eventDateStr を書き換えてください
   ---------- */
-    (function initVideoModal(){
-    const link  = document.getElementById('enjinLink');
-    const modal = document.getElementById('videoModal');
-    const video = document.getElementById('enjinVideo');
-    const close = document.getElementById('videoClose');
-    const err   = document.getElementById('videoError');
-    if (!link || !modal || !video) return;
+  (function initCountdown(){
+    const eventDateStr = '2026-12-12'; // 公演日（来年決まったらここを更新）
+    const countdownEl = document.getElementById('countdown');
+    if (!countdownEl) return;
 
-    function openVideo(e){
-      e.preventDefault();
-      err.style.display = 'none';
-      modal.classList.add('is-open');
-      const p = video.play();
-      if (p && p.catch) p.catch(() => {});
-    }
-    function closeVideo(){
-      modal.classList.remove('is-open');
-      video.pause();
-    }
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-    video.addEventListener('error', () => { err.style.display = 'block'; });
-    link.addEventListener('click', openVideo);
-    close.addEventListener('click', closeVideo);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeVideo();
-    });
+    const [y, m, d] = eventDateStr.split('-').map(Number);
+    const eventDate = new Date(y, m - 1, d);
+
+    const msPerDay = 24 * 60 * 60 * 1000;
+    const diffDays = Math.round((eventDate - today) / msPerDay);
+
+    if (diffDays > 0){
+      countdownEl.innerHTML = `引退公演まであと<span class="num">${diffDays}</span>日!!`;
+      countdownEl.classList.add('is-visible');
+    } else if (diffDays === 0){
+      countdownEl.textContent = 'いよいよ本日開催!!';
+      countdownEl.classList.add('is-visible');
+    } else {
+      // 公演翌日以降
+      countdownEl.textContent = 'ご来場ありがとうございました!!';
+      countdownEl.classList.add('is-visible');
+    }
   })();
 
   /* ---------- 年表の最後の項目：公演当日だけ「今日」と表示 ----------
@@ -1399,18 +1397,19 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
 
   /* ---------- 円陣動画のポップアップ再生 ----------
      年表の「Rally円陣爆誕！」リンクを押すと、画面上で動画が再生されます。
-     動画ファイルを差し替えるときは、年表のリンク（id="enjinLink"）の href を書き換えてください。
+     動画ファイルを差し替えるときは、<video>タグの src と、年表リンク（id="enjinLink"）の href を書き換えてください。
   ---------- */
   (function initVideoModal(){
     const link  = document.getElementById('enjinLink');
     const modal = document.getElementById('videoModal');
     const video = document.getElementById('enjinVideo');
     const close = document.getElementById('videoClose');
+    const err   = document.getElementById('videoError');
     if (!link || !modal || !video) return;
 
     function openVideo(e){
       e.preventDefault();
-      video.src = link.getAttribute('href'); // 開いた時だけ読み込む（通信量の節約）
+      err.style.display = 'none';
       modal.classList.add('is-open');
       const p = video.play();
       if (p && p.catch) p.catch(() => {});
@@ -1418,10 +1417,9 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
     function closeVideo(){
       modal.classList.remove('is-open');
       video.pause();
-      video.removeAttribute('src');
-      video.load();
     }
 
+    video.addEventListener('error', () => { err.style.display = 'block'; });
     link.addEventListener('click', openVideo);
     close.addEventListener('click', closeVideo);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
