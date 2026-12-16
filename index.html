@@ -1304,7 +1304,8 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
 <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Rally円陣爆誕！の動画">
   <div class="video-modal-inner">
     <button class="video-modal-close" id="videoClose" aria-label="動画を閉じる">✕</button>
-    <video id="enjinVideo" controls playsinline preload="none" poster="rally-enjin-poster.jpg"></video>
+    <video id="enjinVideo" controls playsinline preload="metadata" poster="rally-enjin-poster.jpg" src="rally-enjin.mp4"></video>
+    <p id="videoError" style="display:none;color:#fff;text-align:center;margin-top:1rem;font-size:0.9rem;line-height:1.8;">動画を読み込めませんでした。<a href="rally-enjin.mp4" target="_blank" rel="noopener" style="color:#ffd27a;text-decoration:underline;">こちらから直接開く</a></p>
   </div>
 </div>
 
@@ -1325,28 +1326,33 @@ Relay of Rally 2026、最後まで笑顔で、全力で楽しんでいきまし�
      公演翌日以降  ：来年の日程が決まるまで非表示のまま
      ※引退公演の日程が決まったら、下の eventDateStr を書き換えてください
   ---------- */
-  (function initCountdown(){
-    const eventDateStr = '2026-12-12'; // 公演日（来年決まったらここを更新）
-    const countdownEl = document.getElementById('countdown');
-    if (!countdownEl) return;
+    (function initVideoModal(){
+    const link  = document.getElementById('enjinLink');
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('enjinVideo');
+    const close = document.getElementById('videoClose');
+    const err   = document.getElementById('videoError');
+    if (!link || !modal || !video) return;
 
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-    const [y, m, d] = eventDateStr.split('-').map(Number);
-    const eventDate = new Date(y, m - 1, d);
-
-    const msPerDay = 24 * 60 * 60 * 1000;
-    const diffDays = Math.round((eventDate - today) / msPerDay);
-
-    if (diffDays > 0){
-      countdownEl.innerHTML = `引退公演まであと<span class="num">${diffDays}</span>日!!`;
-      countdownEl.classList.add('is-visible');
-    } else if (diffDays === 0){
-      countdownEl.textContent = 'いよいよ本日開催!!';
-      countdownEl.classList.add('is-visible');
+    function openVideo(e){
+      e.preventDefault();
+      err.style.display = 'none';
+      modal.classList.add('is-open');
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
     }
-    // diffDays < 0（公演翌日以降）の場合は is-visible を付けないので非表示のまま
+    function closeVideo(){
+      modal.classList.remove('is-open');
+      video.pause();
+    }
+
+    video.addEventListener('error', () => { err.style.display = 'block'; });
+    link.addEventListener('click', openVideo);
+    close.addEventListener('click', closeVideo);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeVideo();
+    });
   })();
 
   /* ---------- 年表の最後の項目：公演当日だけ「今日」と表示 ----------
